@@ -1,0 +1,157 @@
+<mxfile host="drawio" type="device">
+  <diagram id="architecture" name="Architecture">
+    <mxGraphModel dx="1120" dy="954" grid="1" gridSize="8" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1120" pageHeight="954" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Machine Learning Essentials chatbot: architecture" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;text;align=left;verticalAlign=middle;spacing=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="24" y="16" width="900" height="28" />
+        </mxCell>
+        <mxCell id="subtitle" value="Answers only from the book, with page citations. Boxes with a dashed blue border call Google's Gemini API; everything else runs locally (or in the Docker container)." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;text;align=left;verticalAlign=middle;spacing=0;fontColor=#575668;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="24" y="46" width="1072" height="20" />
+        </mxCell>
+        <mxCell id="lane1" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;html=1;fillColor=#fbf8f0;strokeColor=#ebe0c5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="16" y="84" width="1088" height="470" />
+        </mxCell>
+        <mxCell id="lane1-title" value="&lt;b&gt;&lt;font color=&quot;#836212&quot;&gt;INDEXING&lt;/font&gt;&lt;/b&gt;&lt;font color=&quot;#575668&quot;&gt; · runs once: &lt;font face=&quot;Consolas&quot;&gt;python -m app.ingest&lt;/font&gt; (also during &lt;font face=&quot;Consolas&quot;&gt;docker build&lt;/font&gt;)&lt;/font&gt;" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;text;align=left;verticalAlign=middle;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="32" y="94" width="760" height="22" />
+        </mxCell>
+        <mxCell id="pdf" value="&lt;b&gt;The book&lt;/b&gt;&lt;br&gt;Machine Learning Essentials (PDF)&lt;br&gt;&lt;font color=&quot;#575668&quot;&gt;48 pages&lt;/font&gt;" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;shape=note;size=16;fillColor=#ffffff;strokeColor=#9a7419;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="36" y="227" width="116" height="96" />
+        </mxCell>
+        <mxCell id="read" value="&lt;b&gt;Read layout&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot; style=&quot;font-size:11px&quot; color=&quot;#575668&quot;&gt;app/ingest.py&lt;/font&gt;&lt;br&gt;PyMuPDF text blocks: font, size, bold, position" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#ffffff;strokeColor=#cfcddc;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="184" y="229" width="150" height="92" />
+        </mxCell>
+        <mxCell id="types" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;html=1;arcSize=16;fillColor=#f3ead3;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="366" y="124" width="316" height="302" />
+        </mxCell>
+        <mxCell id="types-title" value="&lt;b&gt;6 chunk types&lt;/b&gt;&lt;font color=&quot;#575668&quot;&gt; · rules measured on this book&lt;/font&gt;" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;text;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="378" y="128" width="292" height="24" />
+        </mxCell>
+        <mxCell id="headings" value="&lt;b&gt;Headings&lt;/b&gt; → section map (“3.5 Regularisation”)" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#ffffff;strokeColor=#cfcddc;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=8;strokeColor=#e0d4b3;verticalAlign=middle;spacingTop=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="378" y="156" width="292" height="38" />
+        </mxCell>
+        <mxCell id="paragraphs" value="&lt;b&gt;Paragraphs&lt;/b&gt; packed per section, ≤ 1200 characters" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#ffffff;strokeColor=#cfcddc;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=8;strokeColor=#e0d4b3;verticalAlign=middle;spacingTop=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="378" y="200" width="292" height="38" />
+        </mxCell>
+        <mxCell id="examples" value="&lt;b&gt;Worked examples&lt;/b&gt; kept whole" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#ffffff;strokeColor=#cfcddc;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=8;strokeColor=#e0d4b3;verticalAlign=middle;spacingTop=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="378" y="244" width="292" height="38" />
+        </mxCell>
+        <mxCell id="tables" value="&lt;b&gt;Tables&lt;/b&gt;: caption → 3rd booktabs rule; columns from whitespace gaps → Markdown + rows" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#ffffff;strokeColor=#cfcddc;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=8;strokeColor=#e0d4b3;verticalAlign=middle;spacingTop=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="378" y="288" width="292" height="38" />
+        </mxCell>
+        <mxCell id="figures" value="&lt;b&gt;Figures*&lt;/b&gt;: 288-dpi PNG crop + caption + description" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#ffffff;strokeColor=#cfcddc;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=8;strokeColor=#e0d4b3;verticalAlign=middle;spacingTop=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="378" y="332" width="292" height="38" />
+        </mxCell>
+        <mxCell id="equations" value="&lt;b&gt;Equations*&lt;/b&gt;: (n.n.n) → formula chunk with its intro paragraph" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#ffffff;strokeColor=#cfcddc;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=8;strokeColor=#e0d4b3;verticalAlign=middle;spacingTop=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="378" y="376" width="292" height="38" />
+        </mxCell>
+        <mxCell id="chunks" value="&lt;font face=&quot;Consolas&quot;&gt;&lt;b&gt;data/chunks.json&lt;/b&gt;&lt;/font&gt;&lt;br&gt;158 chunks:&lt;br&gt;121 text · 15 tables&lt;br&gt;18 figures · 4 formulas" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#ffffff;strokeColor=#9a7419;spacing=6;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="718" y="213" width="150" height="124" />
+        </mxCell>
+        <mxCell id="embed" value="&lt;b&gt;Embed&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot; style=&quot;font-size:11px&quot; color=&quot;#575668&quot;&gt;BAAI/bge-small-en-v1.5&lt;/font&gt;&lt;br&gt;fastembed (ONNX), runs locally; 384 numbers per chunk" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#ffffff;strokeColor=#cfcddc;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="900" y="231" width="188" height="88" />
+        </mxCell>
+        <mxCell id="faiss" value="&lt;font face=&quot;Consolas&quot;&gt;&lt;b&gt;data/index/&lt;/b&gt;&lt;/font&gt;&lt;br&gt;FAISS, exact&lt;br&gt;cosine search" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#ffffff;strokeColor=#9a7419;spacing=6;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="919" y="362" width="150" height="84" />
+        </mxCell>
+        <mxCell id="crops" value="&lt;font face=&quot;Consolas&quot;&gt;&lt;b&gt;data/figures/&lt;/b&gt;&lt;/font&gt;&lt;br&gt;PNG crops of figures and equations" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#ffffff;strokeColor=#9a7419;spacing=6;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="718" y="366" width="150" height="76" />
+        </mxCell>
+        <mxCell id="vision" value="&lt;b&gt;* Vision pass, run once&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot; style=&quot;font-size:11px&quot; color=&quot;#575668&quot;&gt;scripts/describe_figures.py&lt;/font&gt;&lt;br&gt;Gemini describes each crop; the text is checked by hand and saved in &lt;font face=&quot;Consolas&quot; style=&quot;font-size:11px&quot; color=&quot;#575668&quot;&gt;data/visual_descriptions.json&lt;/font&gt;" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#ffffff;strokeColor=#cfcddc;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=8;strokeColor=#2f66d6;dashed=1;dashPattern=6 3;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="366" y="458" width="316" height="80" />
+        </mxCell>
+        <mxCell id="lane2" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;html=1;fillColor=#f4f7fd;strokeColor=#d6e0f5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="16" y="574" width="1088" height="364" />
+        </mxCell>
+        <mxCell id="lane2-title" value="&lt;b&gt;&lt;font color=&quot;#2f66d6&quot;&gt;ANSWERING&lt;/font&gt;&lt;/b&gt;&lt;font color=&quot;#575668&quot;&gt; · per question: &lt;font face=&quot;Consolas&quot;&gt;POST /ask&lt;/font&gt;&lt;/font&gt;" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;text;align=left;verticalAlign=middle;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="32" y="584" width="500" height="22" />
+        </mxCell>
+        <mxCell id="client" value="&lt;b&gt;Client&lt;/b&gt;&lt;br&gt;&lt;br&gt;web page&lt;br&gt;&lt;font face=&quot;Consolas&quot; style=&quot;font-size:11px&quot; color=&quot;#575668&quot;&gt;static/index.html&lt;/font&gt;&lt;br&gt;or curl, or any HTTP client&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#575668&quot;&gt;The page shows the answer, its sources and the cited table or figure (&lt;font face=&quot;Consolas&quot; style=&quot;font-size:11px&quot; color=&quot;#575668&quot;&gt;GET /elements&lt;/font&gt;, &lt;font face=&quot;Consolas&quot; style=&quot;font-size:11px&quot; color=&quot;#575668&quot;&gt;/figures/&lt;/font&gt;).&lt;br&gt;&lt;br&gt;Status: &lt;font face=&quot;Consolas&quot; style=&quot;font-size:11px&quot; color=&quot;#575668&quot;&gt;GET /health&lt;/font&gt;&lt;/font&gt;" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#ffffff;strokeColor=#cfcddc;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="36" y="626" width="140" height="296" />
+        </mxCell>
+        <mxCell id="validate" value="&lt;b&gt;1 · Validate&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot; style=&quot;font-size:11px&quot; color=&quot;#575668&quot;&gt;app/main.py&lt;/font&gt; · FastAPI&lt;br&gt;1–1000 characters, else &lt;b&gt;&lt;font color=&quot;#c4304e&quot;&gt;422&lt;/font&gt;&lt;/b&gt;&lt;br&gt;no book index → &lt;b&gt;&lt;font color=&quot;#c4304e&quot;&gt;503&lt;/font&gt;&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#ffffff;strokeColor=#cfcddc;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="236" y="626" width="170" height="92" />
+        </mxCell>
+        <mxCell id="search" value="&lt;b&gt;2 · Search&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot; style=&quot;font-size:11px&quot; color=&quot;#575668&quot;&gt;app/search.py&lt;/font&gt;&lt;br&gt;named table or figure first, then FAISS top-20 + BM25 top-20 → Reciprocal Rank Fusion → top 6" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#ffffff;strokeColor=#cfcddc;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="434" y="626" width="232" height="92" />
+        </mxCell>
+        <mxCell id="prompt" value="&lt;b&gt;3 · Prompt&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot; style=&quot;font-size:11px&quot; color=&quot;#575668&quot;&gt;app/rag.py&lt;/font&gt;&lt;br&gt;excerpts [1]..[6] with type, label, section, page + 7 rules" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#ffffff;strokeColor=#cfcddc;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="694" y="626" width="168" height="92" />
+        </mxCell>
+        <mxCell id="gemini" value="&lt;b&gt;4 · Gemini 3.5 Flash-Lite&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot; style=&quot;font-size:11px&quot; color=&quot;#575668&quot;&gt;app/llm.py&lt;/font&gt; → Google API&lt;br&gt;thinking “medium”; 60 s timeout, 2 retries; failure → &lt;b&gt;&lt;font color=&quot;#c4304e&quot;&gt;502&lt;/font&gt;&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#ffffff;strokeColor=#cfcddc;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=8;strokeColor=#2f66d6;dashed=1;dashPattern=6 3;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="890" y="626" width="198" height="92" />
+        </mxCell>
+        <mxCell id="calc" value="&lt;b&gt;Calculator&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot; style=&quot;font-size:11px&quot; color=&quot;#575668&quot;&gt;app/calculator.py&lt;/font&gt;&lt;br&gt;safe ast arithmetic, ≤ 4 rounds" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#ffffff;strokeColor=#cfcddc;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="958" y="762" width="130" height="76" />
+        </mxCell>
+        <mxCell id="cite" value="&lt;b&gt;5 · Cite&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot; style=&quot;font-size:11px&quot; color=&quot;#575668&quot;&gt;app/rag.py&lt;/font&gt;&lt;br&gt;[n] → sources {section, page, type, label}, plus the Python working; “I don't know” → sources = []" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#ffffff;strokeColor=#cfcddc;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="588" y="830" width="274" height="92" />
+        </mxCell>
+        <mxCell id="respond" value="&lt;b&gt;6 · Respond&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot; style=&quot;font-size:11px&quot; color=&quot;#575668&quot;&gt;app/main.py&lt;/font&gt;&lt;br&gt;JSON {&quot;answer&quot;, &quot;sources&quot;}, with the time and token counts in &lt;font face=&quot;Consolas&quot; style=&quot;font-size:11px&quot; color=&quot;#575668&quot;&gt;X-…&lt;/font&gt; headers" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#121119;fontSize=12;rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#ffffff;strokeColor=#cfcddc;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="236" y="830" width="300" height="92" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#33323f;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#33323f;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="pdf" target="read">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#33323f;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#33323f;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="read" target="types">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#33323f;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#33323f;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="types" target="chunks">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#33323f;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#33323f;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="chunks" target="embed">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#33323f;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#33323f;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="embed" target="faiss">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#33323f;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#33323f;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="figures" target="crops">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" value="crops" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#33323f;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#33323f;exitX=0.5;exitY=1;entryX=1;entryY=0.5;labelBackgroundColor=#fbf8f0;" edge="1" parent="1" source="crops" target="vision">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#33323f;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#33323f;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="vision" target="types">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e9" value="index loaded at start-up" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#33323f;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#33323f;exitX=0.5;exitY=1;entryX=0.8448275862068966;entryY=0;dashed=1;dashPattern=6 4;strokeColor=#9a7419;fontColor=#836212;labelBackgroundColor=#f4f7fd;" edge="1" parent="1" source="faiss" target="search">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="994" y="608" />
+              <mxPoint x="630" y="608" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="POST /ask" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#33323f;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#33323f;exitX=1;exitY=0.1554054054054054;entryX=0;entryY=0.5;labelBackgroundColor=none;" edge="1" parent="1" source="client" target="validate">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-10" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#33323f;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#33323f;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="validate" target="search">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#33323f;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#33323f;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="search" target="prompt">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#33323f;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#33323f;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="prompt" target="gemini">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e14" value="calculate(expression)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#33323f;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#33323f;exitX=0.6717171717171717;exitY=1;entryX=0.5;entryY=0;startArrow=block;startFill=1;startSize=5;labelBackgroundColor=#f4f7fd;" edge="1" parent="1" source="gemini" target="calc">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#33323f;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#33323f;exitX=0.08;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="gemini" target="cite">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#33323f;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#33323f;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="cite" target="respond">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e17" value="JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#33323f;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#33323f;exitX=0;exitY=0.5;entryX=1;entryY=0.8445945945945946;labelBackgroundColor=none;" edge="1" parent="1" source="respond" target="client">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-10" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Ask questions about the book Machine Learning Essentials. Every answer comes from the book, with page references.">
+<title>Ask Machine Learning Essentials</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316151d'/%3E%3Cpath d='M16 11v13M7 22V9h5.5a3.5 3.5 0 0 1 3.5 3.5A3.5 3.5 0 0 1 19.5 9H25v13h-6a3 3 0 0 0-3 2 3 3 0 0 0-3-2z' fill='none' stroke='%23c9a14a' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Sora:wght@300;400;600&display=swap">
+<style>
+  /* Colours and fonts from akibosmani.me, on plain white. Every text colour meets WCAG AA (4.5:1). */
+  :root {
+    --bg: #ffffff; --panel: #ffffff; --panel2: #f2f1f8; --ink: #121119; --soft: #33323f; --mute: #575668;
+    --line: #e6e5ef; --line2: #d5d4e3; --field: #8f8ea6; --blue: #2f66d6; --gold: #9a7419; --gold-text: #836212;
+    --ok: #1f9d55; --err: #c4304e; --btn-bg: #16151d; --btn-fg: #ffffff;
+    --display: "Sora", "Manrope", system-ui, sans-serif;
+    --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }   /* or a class's display: flex/grid would show hidden elements */
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font: 16px/1.6 var(--sans);
+         color: var(--soft); background: var(--bg); }
+  a { color: var(--blue); }
+  h1, h2 { margin: 0; color: var(--ink); }
+  h2 { font: 600 1rem/1.3 var(--display); }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8;
+          stroke-linecap: round; stroke-linejoin: round; }
+  .icon-sm { width: 15px; height: 15px; }
+  .kicker { display: inline-flex; align-items: center; gap: 6px; font: 600 .8rem/1.3 var(--sans); color: var(--gold-text); }
+
+  /* top bar */
+  .topbar { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line);
+            background: var(--bg); }
+  .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center;
+                  justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); text-decoration: none;
+           font: 600 1rem/1.2 var(--display); }
+  .logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #16151d;
+          color: #c9a14a; }   /* like the favicon */
+  .status { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line);
+            border-radius: 999px; background: var(--panel); font: 500 .78rem/1.3 var(--mono); color: var(--mute); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line2); flex: none; }
+  .status.ok .dot { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent); }
+  .status.bad .dot { background: var(--err); }
+
+  /* layout: intro on top; question + answer on the left, the cited table/figure on the right */
+  main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 44px 24px 64px; display: grid;
+         grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr;
+         grid-template-areas: "intro intro" "ask preview" "examples preview"; gap: 24px 28px; align-items: start; }
+  .intro { grid-area: intro; max-width: 780px; padding-bottom: 8px; }
+  .ask { grid-area: ask; display: grid; gap: 16px; }
+  .preview { grid-area: preview; position: sticky; top: 88px; }
+  .examples-wrap { grid-area: examples; }
+
+  h1 { margin: 0 0 14px; font: 300 clamp(2.1rem, 4.4vw, 3.3rem)/1.08 var(--display); letter-spacing: -.02em; }
+  h1 .accent { color: var(--gold); }
+  .lead { margin: 0; max-width: 62ch; font-size: 1.06rem; }
+  .notice { margin: 16px 0 0; font-weight: 600; color: var(--err); }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .badge { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel2);
+           font: 500 .74rem/1.3 var(--mono); color: var(--mute); }
+
+  /* question form */
+  label { display: block; margin-bottom: 8px; font: 600 1rem/1.3 var(--display); color: var(--ink); }
+  textarea { display: block; width: 100%; min-height: 96px; padding: 12px 14px; font: inherit; color: var(--ink);
+             background: var(--panel); border: 1px solid var(--field); border-radius: 12px; resize: vertical; }
+  textarea::placeholder { color: var(--mute); }
+  .form-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .hint { margin: 0; font-size: .84rem; color: var(--mute); }
+  kbd { padding: 1px 6px; border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 6px;
+        background: var(--panel2); font: .76rem var(--mono); color: var(--soft); }
+  .primary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 22px; border: 0;
+             border-radius: 999px; background: var(--btn-bg); color: var(--btn-fg); font-weight: 600;
+             transition: transform .15s ease, opacity .15s ease; }
+  .primary:hover { transform: translateY(-1px); }
+  .primary:disabled { opacity: .65; cursor: progress; transform: none; }
+
+  /* answer */
+  #answer { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); font-size: 1.02rem; }
+  #answer.error { color: var(--err); }
+  .result.is-idk #answer { color: var(--soft); font-style: italic; }
+  .thinking { display: flex; align-items: center; gap: 12px; color: var(--mute); }
+  .dots { display: inline-flex; gap: 5px; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: pulse 1.2s ease-in-out infinite; }
+  .dots i:nth-child(2) { animation-delay: .15s; }
+  .dots i:nth-child(3) { animation-delay: .3s; }
+  @keyframes pulse { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+  .result { scroll-margin: 96px 0 24px; }   /* clear of the sticky top bar */
+  .working { margin-top: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); }
+  .working pre { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: .86rem/1.6 var(--mono); color: var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chips:empty { display: none; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 999px;
+          border: 1px solid var(--line2); background: var(--panel); color: var(--ink); font: 600 .84rem/1.3 var(--sans); }
+  button.chip { transition: border-color .15s ease, background-color .15s ease; }
+  button.chip:hover { border-color: var(--gold); background: var(--panel2); }
+  .chip-type { font: 500 .7rem/1 var(--mono); color: var(--gold-text); text-transform: uppercase; letter-spacing: .04em; }
+  .metrics { display: flex; align-items: center; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line2);
+             font: .76rem/1.5 var(--mono); color: var(--mute); }
+
+  /* examples */
+  .examples-wrap h2 { margin-bottom: 10px; }
+  .examples { display: grid; gap: 8px; }
+  .example { display: flex; align-items: baseline; gap: 12px; width: 100%; min-height: 44px; padding: 10px 14px;
+             text-align: left; color: var(--soft); background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+             transition: border-color .15s ease, background-color .15s ease; }
+  .example:hover { border-color: var(--line2); background: var(--panel2); color: var(--ink); }
+  .example .chip-type { flex: none; width: 7.5rem; }
+
+  /* the cited table or figure */
+  .empty { display: grid; justify-items: center; gap: 10px; padding: 40px 24px; text-align: center; color: var(--mute);
+           border: 1px dashed var(--line2); border-radius: 12px; }
+  .empty .icon { width: 28px; height: 28px; color: var(--gold-text); }
+  .empty p { margin: 0; max-width: 34ch; font-size: .92rem; }
+  #preview { overflow-x: auto; }
+  #preview img { display: block; width: 100%; height: auto; }
+  .figure-open { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .figure-hint { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 34px; height: 34px;
+                 border-radius: 10px; background: #16151dd9; color: #ffffff; }
+  table { border-collapse: collapse; width: 100%; font-size: .86rem; color: var(--ink); }
+  th, td { padding: 7px 9px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); font-weight: 700; }
+  tr:last-child td { border-bottom: 2px solid var(--ink); }
+
+  /* footer */
+  .site-footer { border-top: 1px solid var(--line); background: var(--panel); }
+  .footer-inner { max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; align-items: center;
+                  justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; }
+  .author { display: flex; align-items: center; gap: 14px; color: var(--ink); text-decoration: none; }
+  .author img { width: 56px; height: 56px; border-radius: 14px; border: 1px solid var(--line2); object-fit: cover;
+                transition: transform .2s ease; }
+  .author:hover img { transform: rotate(-3deg) scale(1.04); }
+  .author-text { display: grid; gap: 2px; }
+  .author-name { font: 400 1.25rem/1.2 var(--display); }
+  .author-link { display: inline-flex; align-items: center; gap: 6px; font: 500 .84rem/1.3 var(--mono); color: var(--blue); }
+  .author:hover .author-link { text-decoration: underline; }
+
+  /* full-screen figure viewer (a native <dialog>: Esc closes it, focus stays inside) */
+  .viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); width: calc(100vw - 32px); max-width: 1600px;
+                  height: calc(100dvh - 32px); max-height: none; padding: 0; border: 1px solid var(--line);
+                  border-radius: 16px; background: var(--bg); color: var(--soft); }
+  .viewer::backdrop { background: #12111999; }
+  .viewer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 20px;
+                 border-bottom: 1px solid var(--line); }
+  .tools { display: flex; gap: 6px; }
+  .tool { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px;
+          background: var(--bg); color: var(--ink); transition: background-color .15s ease; }
+  .tool:hover { background: var(--panel2); }
+  .viewer-body { display: flex; overflow: auto; padding: 16px; }
+  .viewer-body img { flex: none; margin: auto; width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }   /* auto margins centre it and still let a zoomed image scroll */
+  .viewer.zoomed .viewer-body img { width: calc(var(--zoom) * 100%); height: auto; }
+
+  @media (max-width: 900px) {
+    main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "ask" "preview" "examples"; padding-top: 32px; }
+    .preview { position: static; }
+    .preview.is-empty { display: none; }
+  }
+  @media (max-width: 560px) {
+    .topbar-inner, main, .footer-inner { padding-left: 16px; padding-right: 16px; }
+    .viewer[open] { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
+    .example { flex-direction: column; gap: 4px; }
+  }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<!-- Icons: Lucide (ISC licence), drawn once and reused with <use>. -->
+<svg style="display: none">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+  <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></symbol>
+  <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></symbol>
+  <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M8 11h6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./">
+      <span class="logo" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span>
+      <span>ML Essentials</span>
+    </a>
+    <div class="status" id="status"><span class="dot" aria-hidden="true"></span><span id="status-text">Connecting…</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Ask <span class="accent">Machine Learning Essentials</span></h1>
+    <p class="lead">A study assistant that answers only from the 48-page book. Every claim cites its section and page,
+      the maths runs in Python, and when the book doesn't say, neither does the bot.</p>
+    <p class="notice" id="notice" hidden></p>
+  </section>
+
+  <section class="ask" aria-label="Ask a question">
+    <form class="card" id="form">
+      <label for="question">Your question</label>
+      <textarea id="question" maxlength="1000" required aria-describedby="question-help"
+                placeholder="e.g. What does dropout do?"></textarea>
+      <div class="form-row">
+        <p class="hint" id="question-help"><kbd>Enter</kbd> to ask, <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line.</p>
+        <button class="primary" id="ask"><span id="ask-label">Ask</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </form>
+
+    <div class="card result" id="result" aria-live="polite" hidden>
+      <div class="thinking" id="thinking" hidden>
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Searching the book and asking Gemini…
+      </div>
+      <div id="output">
+        <div class="card-head"><h2>Answer</h2><span class="badge" id="badge" hidden>Not in the book</span></div>
+        <p id="answer"></p>
+        <div class="working" id="working" hidden>
+          <span class="kicker"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calc"/></svg>Computed in Python</span>
+          <pre id="working-steps"></pre>
+        </div>
+        <div class="chips" id="sources"></div>
+        <div class="metrics" id="metrics" hidden><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"/></svg><span id="metrics-text"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="card preview is-empty" id="preview-card" aria-labelledby="preview-heading">
+    <div class="card-head"><h2 id="preview-heading">From the book</h2><span class="badge" id="preview-title" hidden></span></div>
+    <div class="empty" id="preview-empty">
+      <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>
+      <p>Tables and figures cited in an answer appear here.</p>
+    </div>
+    <div id="preview" hidden></div>
+  </aside>
+
+  <section class="examples-wrap" aria-labelledby="examples-heading">
+    <h2 id="examples-heading">Try an example</h2>
+    <div class="examples" id="examples"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="author" href="https://akibosmani.me" target="_blank" rel="noopener">
+      <img src="static/author.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+      <span class="author-text">
+        <span class="kicker">Built by</span>
+        <span class="author-name">Akib Osmani</span>
+        <span class="author-link">akibosmani.me<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external"/></svg></span>
+      </span>
+      <span class="visually-hidden">(opens in a new tab)</span>
+    </a>
+  </div>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-head">
+    <h2 id="viewer-title"></h2>
+    <div class="tools">
+      <button type="button" class="tool" id="zoom-out" aria-label="Zoom out"><svg class="icon" aria-hidden="true"><use href="#i-zoom-out"/></svg></button>
+      <button type="button" class="tool" id="zoom-in" aria-label="Zoom in"><svg class="icon" aria-hidden="true"><use href="#i-zoom-in"/></svg></button>
+      <button type="button" class="tool" id="viewer-close" aria-label="Close" autofocus><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+  <div class="viewer-body" id="viewer-body"><img id="viewer-img" alt=""></div>
+</dialog>
+
+<script>
+const EXAMPLES = [   // [what it shows, question]: Mr. X's four questions plus one the book can't answer
+  ["Table", "Which algorithms are slow to scale to big data?"],
+  ["Figure", "Using the loan-approval decision tree, should an applicant with an income above 40k and a debt ratio of 0.5 be approved?"],
+  ["Calculation", "Using the book's house-price model, what is the predicted price of a 70 m² house that is 5 years old?"],
+  ["False premise", "Does ridge regression set weights to exactly zero?"],
+  ["Not in the book", "Who invented support vector machines?"],
+];
+const WORKING = "\n\nWorking (computed in Python): ";   // rag.py appends this line when the calculator ran
+const $ = (id) => document.getElementById(id);
+let elements = {};   // "Table 3.5.1" -> {type, page, rows, image}
+
+async function init() {
+  for (const [kind, question] of EXAMPLES) {
+    const button = document.createElement("button");
+    const tag = document.createElement("span");
+    button.type = "button";
+    button.className = "example";
+    tag.className = "chip-type";
+    tag.textContent = kind;
+    button.append(tag, question);
+    button.onclick = () => {
+      $("question").value = question;
+      ask();
+      $("result").scrollIntoView({block: "nearest"});   // on a phone the examples sit below the answer
+    };
+    $("examples").append(button);
+  }
+  try {
+    const health = await fetch("health").then((r) => r.json());   // relative URLs: the page also runs under akibosmani.me/project/pdfchatbot/
+    const ready = health.status === "ok" && health.api_key_set;
+    $("status").className = `status ${ready ? "ok" : "bad"}`;
+    $("status-text").textContent = health.status !== "ok" ? "Index unavailable"
+      : health.api_key_set ? "Book indexed" : "API key missing";
+    const problem = health.status !== "ok" ? `The book index is unavailable: ${health.error}`
+      : health.api_key_set ? "" : "GEMINI_API_KEY is not set, so questions can't be answered yet. See the README.";
+    $("notice").textContent = problem;
+    $("notice").hidden = !problem;
+    elements = await fetch("elements").then((r) => r.json());
+  } catch (error) {
+    $("status").className = "status bad";
+    $("status-text").textContent = "Server unreachable";
+  }
+}
+
+async function ask(event) {
+  event?.preventDefault();
+  const question = $("question").value.trim();
+  if (!question) { $("question").focus(); return; }
+  setBusy(true);
+  try {
+    const response = await fetch("ask", {
+      method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question}),
+    });
+    const body = await response.json();
+    if (!response.ok) {
+      const detail = Array.isArray(body.detail) ? "Please enter a question of 1 to 1000 characters." : body.detail;
+      showError(`Error ${response.status}: ${detail}`);
+    } else {
+      showAnswer(body, response.headers);
+    }
+  } catch (error) {
+    showError(`Could not reach the server: ${error.message}`);
+  } finally {
+    setBusy(false);
+  }
+}
+
+function setBusy(busy) {
+  $("result").hidden = false;
+  $("result").setAttribute("aria-busy", busy);
+  $("thinking").hidden = !busy;
+  $("output").hidden = busy;
+  $("ask").disabled = busy;
+  $("ask-label").textContent = busy ? "Searching…" : "Ask";
+}
+
+function showAnswer(body, headers) {
+  const [text, working] = body.answer.split(WORKING);
+  const idk = /^i do(n['’]t| not) know/i.test(text);
+  $("result").classList.toggle("is-idk", idk);
+  $("answer").className = "";
+  $("answer").textContent = text;
+  $("badge").hidden = !idk;
+  $("working").hidden = !working;
+  $("working-steps").textContent = working ? working.split("; ").join("\n") : "";
+  $("sources").replaceChildren(...body.sources.map(sourceChip));
+  const n = (name) => Number(headers.get(name)).toLocaleString("en");
+  $("metrics").hidden = false;
+  $("metrics-text").textContent = `${(headers.get("X-Response-Time-ms") / 1000).toFixed(1)} s · ${n("X-Input-Tokens")} tokens in, `
+    + `${n("X-Output-Tokens")} out · ${headers.get("X-Model")} · $0 on the free tier`;
+  preview(body.sources.find((s) => elements[s.label])?.label);
+}
+
+function showError(message) {
+  $("result").classList.remove("is-idk");
+  $("answer").className = "error";
+  $("answer").textContent = message;
+  $("badge").hidden = true;
+  $("working").hidden = true;
+  $("sources").replaceChildren();
+  $("metrics").hidden = true;
+  preview(null);
+}
+
+function sourceChip(source) {   // a cited table or figure becomes a button that shows it beside the answer
+  const canPreview = Boolean(elements[source.label]);
+  const chip = document.createElement(canPreview ? "button" : "span");
+  chip.className = "chip";
+  chip.textContent = `${source.label || "§" + source.section} · p. ${source.page}`;
+  if (!source.label) {   // "Table 3.5.1" already says what it is; a text or formula source gets a tag
+    const type = document.createElement("span");
+    type.className = "chip-type";
+    type.textContent = source.type;
+    chip.prepend(type);
+  }
+  if (canPreview) {
+    chip.type = "button";
+    chip.onclick = () => preview(source.label);
+  }
+  return chip;
+}
+
+function preview(label) {   // the cited table or figure, as it appears in the book
+  const element = elements[label];
+  $("preview-card").classList.toggle("is-empty", !element);
+  $("preview-empty").hidden = Boolean(element);
+  $("preview").hidden = !element;
+  $("preview-title").hidden = !element;
+  if (!element) return;
+  $("preview-title").textContent = `${label} · page ${element.page}`;
+  if (element.image) {   // a figure is a button that opens it full screen
+    const open = document.createElement("button");
+    const img = document.createElement("img");
+    open.type = "button";
+    open.className = "figure-open";
+    open.setAttribute("aria-label", `Enlarge ${label}`);
+    open.onclick = () => openViewer(label);
+    img.src = element.image;
+    img.alt = "";
+    open.append(img);
+    open.insertAdjacentHTML("beforeend",
+      '<span class="figure-hint" aria-hidden="true"><svg class="icon"><use href="#i-maximize"/></svg></span>');
+    $("preview").replaceChildren(open);
+  } else {
+    const table = document.createElement("table");
+    element.rows.forEach((row, i) => {
+      const tr = table.insertRow();
+      for (const text of row) {
+        const cell = document.createElement(i === 0 ? "th" : "td");
+        cell.textContent = text;
+        tr.append(cell);
+      }
+    });
+    $("preview").replaceChildren(table);
+  }
+}
+
+const ZOOMS = [1, 1.5, 2, 3];   // × the size that fits the screen; the PNGs are rendered at 4x so they stay sharp
+let zoom = 0;
+
+function openViewer(label) {
+  $("viewer-title").textContent = `${label} · page ${elements[label].page}`;
+  $("viewer-img").src = elements[label].image;
+  $("viewer-img").alt = `${label} from the book`;
+  $("viewer").showModal();
+  zoomTo(0);
+}
+
+function zoomTo(step) {   // keeps the point at the centre of the view in the centre
+  const body = $("viewer-body");
+  const x = (body.scrollLeft + body.clientWidth / 2) / body.scrollWidth;
+  const y = (body.scrollTop + body.clientHeight / 2) / body.scrollHeight;
+  zoom = Math.max(0, Math.min(ZOOMS.length - 1, step));
+  $("viewer").classList.toggle("zoomed", zoom > 0);
+  $("viewer").style.setProperty("--zoom", ZOOMS[zoom]);
+  body.scrollLeft = x * body.scrollWidth - body.clientWidth / 2;
+  body.scrollTop = y * body.scrollHeight - body.clientHeight / 2;
+}
+
+$("zoom-in").onclick = $("viewer-img").onclick = () => zoomTo(zoom + 1);
+$("zoom-out").onclick = () => zoomTo(zoom - 1);
+$("viewer-close").onclick = () => $("viewer").close();
+$("viewer").addEventListener("click", (e) => { if (e.target === $("viewer")) $("viewer").close(); });   // the dark backdrop
+
+$("form").addEventListener("submit", ask);
+$("question").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) ask(e); });
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# never put the key into the image
+.env
+.venv/
+.git/
+.claude/
+__pycache__/
+.pytest_cache/
+data/index/
+data/models/
+notes/
